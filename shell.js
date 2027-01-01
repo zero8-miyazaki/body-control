@@ -42,7 +42,7 @@ const keep = () => ls.set(CACHE, { uid, email, ver, dirty, state: cur });
 /* 2台で同時に書いたとき：記録はIDで突き合わせて両方残す */
 function merge(a, b) { if (!a) return b; if (!b) return a; const o = { ...a }; for (const k of Object.keys(b)) { const x = a[k], y = b[k];
     if (Array.isArray(x) && Array.isArray(y) && (x.concat(y)).every(i => i && i.id)) { const m = new Map(x.map(i => [i.id, i])); y.forEach(i => m.set(i.id, i)); o[k] = [...m.values()]; }
-    else if (['meds', 'conds', 'days', 'health', 'exTot', 'settings'].includes(k) && x && y) o[k] = { ...x, ...y }; else o[k] = y; } return o; }
+    else if (['meds', 'conds', 'days', 'health', 'exTot', 'settings', 'aware'].includes(k) && x && y) o[k] = { ...x, ...y }; else o[k] = y; } return o; }
 async function pull() { const { data, error } = await sb.from('body_state').select('state,version').eq('user_id', uid).maybeSingle(); if (error) throw error; return data; }
 async function push() { if (busy) { again = true; return; } clearTimeout(timer); timer = null; if (!dirty) return; busy = true; label('保存中');
   try { const sent = JSON.stringify(cur); dirty = false;
