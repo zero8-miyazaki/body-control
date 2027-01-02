@@ -8,20 +8,23 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BODY CONTROL">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="theme-color" content="#08050F">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FFF3D9">
 <meta name="robots" content="noindex">
 <style>
-#gate{position:fixed;inset:0;display:grid;place-items:center;overflow-y:auto;padding:24px 18px;background:#08050F;color:#F8F4FF;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;color-scheme:dark}
+/* ログイン画面：アプリ本体と同じ、クリーム色の地に濃い線と影のついた丸いカード */
+#gate{position:fixed;inset:0;display:grid;place-items:center;overflow-y:auto;padding:24px 18px;background:#FFF3D9;color:#3F0E30;font:500 15px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color-scheme:light}
 #gate *{box-sizing:border-box}
-#gate .box{width:100%;max-width:380px;border:1px solid #B779FF;background:#0F0A1C;box-shadow:0 0 28px rgba(183,121,255,.35);padding:26px 20px;display:flex;flex-direction:column;gap:14px;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px)}
-#gate img{width:72px;height:72px;align-self:center}
-#gate h1{font-size:20px;letter-spacing:.06em;margin:0;text-align:center}
-#gate p{margin:0;color:#b9add6;font-size:13.5px}#gate .err{color:#ff8089}#gate .ok{color:#B8F556}
-#gate label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#b9add6}
-#gate input{min-height:48px;padding:10px 12px;background:#07040e;border:1px solid rgba(183,121,255,.45);color:#F8F4FF;font-size:16px;width:100%}
-#gate button{min-height:48px;border:1px solid #ffc4ec;background:#6c3594;color:#fff;font:700 15px inherit;cursor:pointer;width:100%}
-#gate button.sub{background:none;border:0;color:#cfa6ff;text-decoration:underline;min-height:40px;font-weight:400}
+#gate .box{width:100%;max-width:380px;border:2.5px solid #4A1038;border-radius:24px;background:#FFFDF6;box-shadow:5px 5px 0 #4A1038;padding:26px 20px;display:flex;flex-direction:column;gap:14px}
+#gate img{width:72px;height:72px;align-self:center;border-radius:18px}
+#gate h1{font-size:20px;letter-spacing:.04em;margin:0;text-align:center}
+#gate p{margin:0;color:#8C6A7D;font-size:13.5px;font-weight:700}#gate .err{color:#F0384A}#gate .ok{color:#2C9646}
+#gate label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:#8C6A7D}
+#gate input{min-height:48px;padding:10px 12px;background:#fff;border:2px solid #4A1038;border-radius:12px;color:#3F0E30;font-size:16px;width:100%}
+#gate input:focus{outline:none;border-color:#E0489A;box-shadow:0 0 0 3px rgba(255,155,221,.5)}
+#gate button{min-height:48px;border:2px solid #4A1038;border-radius:14px;background:#FF9BDD;box-shadow:3px 3px 0 #4A1038;color:#3F0E30;font:700 15px inherit;font-family:inherit;cursor:pointer;width:100%}
+#gate button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #4A1038}
+#gate button.sub{background:none;border:0;box-shadow:none;color:#E0489A;text-decoration:underline;min-height:40px}
 #gate button[disabled]{opacity:.5}
 </style>
 </head><body>
